@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم Suleiman</title>
+    <!-- Font Awesome 6 (مجاني) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0f1a 0%, #1a1f2f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* بطاقة اللوحة الرئيسية */
+        .dashboard {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(22, 28, 46, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 35px 45px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* مؤثر الدخول */
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* الهيدر */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding-bottom: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #f3b33d, #f5a623);
+            width: 58px;
+            height: 58px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0b0f1a;
+            box-shadow: 0 12px 24px -8px rgba(245, 166, 35, 0.25);
+            transition: 0.25s;
+        }
+        .logo-icon:hover { transform: scale(1.04) rotate(-2deg); }
+
+        .logo-text h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(120deg, #fff 20%, #f5c27b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo-text span {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+            font-weight: 400;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .user-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px 10px 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .user-badge i {
+            color: #f5a623;
+            font-size: 20px;
+        }
+        .user-badge .user-name {
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .role-tag {
+            background: rgba(245, 166, 35, 0.15);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            color: #f5c27b;
+            border: 1px solid rgba(245, 166, 35, 0.15);
+        }
+
+        /* أزرار الإجراءات */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0 28px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #c8d0e0;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(4px);
+        }
+        .btn i { font-size: 18px; }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f5a623, #e0951f);
+            color: #0b0f1a;
+            border: none;
+            box-shadow: 0 8px 18px -6px rgba(245, 166, 35, 0.3);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #fbb83c, #f5a623);
+            color: #0b0f1a;
+            box-shadow: 0 14px 28px -8px rgba(245, 166, 35, 0.5);
+            border-color: transparent;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fff;
+        }
+
+        /* admin-only — مخفي افتراضياً */
+        .admin-only {
+            display: none;
+        }
+        .admin-only.visible {
+            display: inline-flex;
+        }
+
+        /* بطاقات الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+            margin: 32px 0 28px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(6px);
+            padding: 18px 20px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+        .stat-card .stat-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .stat-card .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 8px;
+            letter-spacing: -0.5px;
+        }
+        .stat-card .stat-desc {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+        }
+
+        /* جدول / منطقة الحسابات */
+        .accounts-section {
+            margin-top: 28px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 40px;
+            padding: 24px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(4px);
+            animation: fadeSlideUp 0.6s ease;
+        }
+
+        .section-title {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.2s;
+            border-radius: 16px;
+        }
+        .account-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .account-row .info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .account-row .info i {
+            color: #f5a623;
+            width: 28px;
+            font-size: 20px;
+        }
+        .account-row .info .name {
+            color: #f0f4ff;
+            font-weight: 500;
+        }
+        .account-row .info .email {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+        .account-row .badge {
+            background: rgba(245, 166, 35, 0.08);
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 12px;
+            color: #f5c27b;
+            border: 1px solid rgba(245, 166, 35, 0.06);
+        }
+        .account-row .actions-small {
+            display: flex;
+            gap: 12px;
+        }
+        .account-row .actions-small button {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 16px;
+        }
+        .account-row .actions-small button:hover {
+            color: #f5a623;
+            transform: scale(1.2);
+        }
+
+        /* صندوق تسجيل الدخول */
+        .login-box {
+            margin: 30px 0 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 16px 24px;
+            border-radius: 80px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .login-box input {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 12px 20px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 14px;
+            flex: 1 1 160px;
+            outline: none;
+            transition: 0.25s;
+        }
+        .login-box input:focus {
+            border-color: rgba(245, 166, 35, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .login-box input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .login-box .btn {
+            flex-shrink: 0;
+        }
+
+        /* رسالة تأكيد */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(16px);
+            color: #fff;
+            padding: 14px 34px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-weight: 500;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+            font-size: 15px;
+            z-index: 999;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* استجابة */
+        @media (max-width: 700px) {
+            .dashboard { padding: 20px; }
+            .header { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .login-box { border-radius: 40px; flex-direction: column; align-items: stretch; }
+            .actions { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard" id="dashboard">
+
+        <!-- الهيدر -->
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">
+                    <h1>Suleiman</h1>
+                    <span>لوحة تحكم ذكية</span>
+                </div>
+            </div>
+            <div class="user-badge" id="userBadge">
+                <i class="fas fa-user-circle"></i>
+                <span class="user-name" id="currentUserDisplay">زائر</span>
+                <span class="role-tag" id="roleTag">ضيف</span>
+            </div>
+        </div>
+
+        <!-- أزرار الإجراءات (الميزات) -->
+        <div class="actions">
+            <button class="btn btn-primary" id="createAccountBtn">
+                <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+            </button>
+            <button class="btn btn-primary" id="buyAccountBtn">
+                <i class="fas fa-shopping-cart"></i> شراء حساب
+            </button>
+            <!-- أزرار الأدمن – تظهر فقط للأدمن -->
+            <button class="btn btn-outline admin-only" id="adminPanelBtn">
+                <i class="fas fa-crown"></i> لوحة الأدمن
+            </button>
+            <button class="btn btn-danger admin-only" id="adminDeleteBtn">
+                <i class="fas fa-trash-alt"></i> حذف حساب (أدمن)
+            </button>
+        </div>
+
+        <!-- بطاقات إحصائية -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label"><i class="fas fa-users"></i> إجمالي الحسابات</div>
+                <div class="stat-number" id="totalAccounts">3</div>
+                <div class="stat-desc">+2 هذا الأسبوع</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label"><i class="fas fa-user-shield"></i> أدمن</div>
+                <div class="stat-number" id="adminCount">1</div>
+                <div class="stat-desc">صلاحيات كاملة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label"><i class="fas fa-clock"></i> آخر نشاط</div>
+                <div class="stat-number" id="lastActivity">الآن</div>
+                <div class="stat-desc">محدث</div>
+            </div>
+        </div>
+
+        <!-- منطقة الحسابات (قائمة) -->
+        <div class="accounts-section">
+            <div class="section-title"><i class="fas fa-id-card"></i> الحسابات المسجلة</div>
+            <div id="accountsList">
+                <!-- سيتم ملؤها بـ js -->
+            </div>
+        </div>
+
+        <!-- نظام تسجيل الدخول (حساب mostafa) -->
+        <div class="login-box">
+            <i class="fas fa-sign-in-alt" style="color: #f5a623;"></i>
+            <input type="text" id="loginUser" placeholder="اسم المستخدم (mostafa)" value="mostafa" />
+            <input type="password" id="loginPass" placeholder="كلمة المرور" value="Secure@2026" />
+            <button class="btn btn-primary" id="loginBtn"><i class="fas fa-arrow-right"></i> دخول</button>
+            <button class="btn btn-outline" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+
+        <!-- رسالة منبثقة -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ---------- البيانات الأساسية ----------
+            // الحسابات: نخزنها في مصفوفة (محاكاة)
+            let accounts = [
+                { id: 1, username: 'mostafa', password: 'Secure@2026', role: 'admin', displayName: 'Mostafa Admin' },
+                { id: 2, username: 'ali', password: 'ali123', role: 'user', displayName: 'Ali Ahmed' },
+                { id: 3, username: 'sara', password: 'sara456', role: 'user', displayName: 'Sara Khaled' },
+            ];
+
+            // الحالة الحالية
+            let currentUser = null;   // { username, role, displayName }
+
+            // عناصر DOM
+            const accountsListEl = document.getElementById('accountsList');
+            const currentUserDisplay = document.getElementById('currentUserDisplay');
+            const roleTag = document.getElementById('roleTag');
+            const totalAccountsEl = document.getElementById('totalAccounts');
+            const adminCountEl = document.getElementById('adminCount');
+            const toastEl = document.getElementById('toast');
+
+            // أزرار الأدمن
+            const adminBtns = document.querySelectorAll('.admin-only');
+
+            // دوال مساعدة
+            function showToast(msg, duration = 3000) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastEl._timer);
+                toastEl._timer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, duration);
+            }
+
+            // تحديث واجهة المستخدم
+            function renderUI() {
+                // تحديث قائمة الحسابات
+                if (accounts.length === 0) {
+                    accountsListEl.innerHTML = `<div style="color:rgba(255,255,255,0.2); padding:20px; text-align:center;">لا توجد حسابات</div>`;
+                } else {
+                    let html = '';
+                    accounts.forEach(acc => {
+                        const isAdmin = acc.role === 'admin';
+                        html += `
+                            <div class="account-row" data-id="${acc.id}">
+                                <div class="info">
+                                    <i class="fas ${isAdmin ? 'fa-crown' : 'fa-user'}"></i>
+                                    <span class="name">${acc.displayName || acc.username}</span>
+                                    <span class="email">@${acc.username}</span>
+                                </div>
+                                <div class="badge">${isAdmin ? 'أدمن' : 'مستخدم'}</div>
+                                <div class="actions-small">
+                                    ${currentUser && currentUser.role === 'admin' ? `<button class="edit-account" data-id="${acc.id}"><i class="fas fa-edit"></i></button>` : ''}
+                                    ${currentUser && currentUser.role === 'admin' ? `<button class="delete-account" data-id="${acc.id}"><i class="fas fa-trash"></i></button>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    accountsListEl.innerHTML = html;
+
+                    // إضافة مستمعات للأزرار (admin فقط)
+                    if (currentUser && currentUser.role === 'admin') {
+                        document.querySelectorAll('.delete-account').forEach(btn => {
+                            btn.addEventListener('click', function(e) {
+                                e.stopPropagation();
+                                const id = parseInt(this.dataset.id);
+                                deleteAccount(id);
+                            });
+                        });
+                        document.querySelectorAll('.edit-account').forEach(btn => {
+                            btn.addEventListener('click', function(e) {
+                                e.stopPropagation();
+                                const id = parseInt(this.dataset.id);
+                                showToast(`تحرير الحساب رقم ${id} (وهمي)`);
+                            });
+                        });
+                    }
+                }
+
+                // تحديث الإحصائيات
+                totalAccountsEl.textContent = accounts.length;
+                const adminCount = accounts.filter(a => a.role === 'admin').length;
+                adminCountEl.textContent = adminCount;
+
+                // تحديث الـ user badge
+                if (currentUser) {
+                    currentUserDisplay.textContent = currentUser.displayName || currentUser.username;
+                    roleTag.textContent = currentUser.role === 'admin' ? 'أدمن 🔑' : 'مستخدم';
+                    roleTag.style.color = currentUser.role === 'admin' ? '#f5c27b' : '#8f9bb5';
+                } else {
+                    currentUserDisplay.textContent = 'زائر';
+                    roleTag.textContent = 'ضيف';
+                    roleTag.style.color = '#6b7a93';
+                }
+
+                // إظهار / إخفاء أزرار الأدمن
+                const isAdmin = currentUser && currentUser.role === 'admin';
+                adminBtns.forEach(el => {
+                    if (isAdmin) {
+                        el.classList.add('visible');
+                    } else {
+                        el.classList.remove('visible');
+                    }
+                });
+
+                // تحديث lastActivity
+                const now = new Date();
+                document.getElementById('lastActivity').textContent = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            // دوال العمليات
+            function deleteAccount(id) {
+                if (!currentUser || currentUser.role !== 'admin') {
+                    showToast('⚠️ صلاحية أدمن مطلوبة');
+                    return;
+                }
+                const index = accounts.findIndex(a => a.id === id);
+                if (index === -1) { showToast('الحساب غير موجود'); return; }
+                const removed = accounts.splice(index, 1)[0];
+                showToast(`✅ تم حذف حساب ${removed.username}`);
+                renderUI();
+            }
+
+            function createAccount(username, password, displayName, role = 'user') {
+                // تحقق من عدم تكرار الاسم
+                if (accounts.some(a => a.username === username)) {
+                    showToast('⚠️ اسم المستخدم موجود بالفعل');
+                    return false;
+                }
+                const newId = accounts.length ? Math.max(...accounts.map(a => a.id)) + 1 : 1;
+                accounts.push({
+                    id: newId,
+                    username,
+                    password,
+                    role,
+                    displayName: displayName || username
+                });
+                showToast(`🎉 تم إنشاء حساب ${username} بنجاح`);
+                renderUI();
+                return true;
+            }
+
+            function buyAccount(username) {
+                // شراء حساب: نضيف حساب جديد بصلاحية user عشوائي
+                const randomPass = Math.random().toString(36).slice(2, 8);
+                const newUser = `user_${Math.floor(Math.random()*1000)}`;
+                accounts.push({
+                    id: accounts.length ? Math.max(...accounts.map(a => a.id)) + 1 : 1,
+                    username: newUser,
+                    password: randomPass,
+                    role: 'user',
+                    displayName: `مشتري ${newUser}`
+                });
+                showToast(`🛒 تم شراء حساب: ${newUser} / كلمة المرور: ${randomPass}`);
+                renderUI();
+            }
+
+            // تسجيل الدخول
+            function login(username, password) {
+                const found = accounts.find(a => a.username === username && a.password === password);
+                if (!found) {
+                    showToast('❌ اسم المستخدم أو كلمة المرور غير صحيحة');
+                    return false;
+                }
+                currentUser = {
+                    username: found.username,
+                    role: found.role,
+                    displayName: found.displayName || found.username,
+                };
+                showToast(`👋 مرحباً ${currentUser.displayName} (${currentUser.role === 'admin' ? 'أدمن' : 'مستخدم'})`);
+                renderUI();
+                return true;
+            }
+
+            function logout() {
+                currentUser = null;
+                showToast('🚪 تم تسجيل الخروج');
+                renderUI();
+            }
+
+            // تهيئة المستمعات
+            function init() {
+                // زر إنشاء حساب
+                document.getElementById('createAccountBtn').addEventListener('click', function() {
+                    const name = prompt('أدخل اسم المستخدم الجديد:');
+                    if (!name) return;
+                    const pass = prompt('أدخل كلمة المرور:');
+                    if (!pass) return;
+                    const display = prompt('الاسم المعروض (اختياري):') || name;
+                    // إذا كان الأدمن الحالي هو من ينشئ، يمكنه اختيار صلاحية (لكن نجعلها user عادي)
+                    let role = 'user';
+                    // لكن لو الأدمن يدوياً يقدر يضيف أدمن (نتركها user افتراضياً)
+                    createAccount(name, pass, display, role);
+                });
+
+                // زر شراء حساب
+                document.getElementById('buyAccountBtn').addEventListener('click', function() {
+                    buyAccount();
+                });
+
+                // أزرار الأدمن (وهمية)
+                document.getElementById('adminPanelBtn').addEventListener('click', function() {
+                    if (currentUser && currentUser.role === 'admin') {
+                        showToast('🔐 لوحة الأدمن: جميع الصلاحيات مفعلة');
+                    } else {
+                        showToast('⛔ هذه الخاصية للأدمن فقط');
+                    }
+                });
+                document.getElementById('adminDeleteBtn').addEventListener('click', function() {
+                    if (currentUser && currentUser.role === 'admin') {
+                        const id = prompt('أدخل ID الحساب المراد حذفه:');
+                        if (id) deleteAccount(parseInt(id));
+                    } else {
+                        showToast('⛔ هذه الخاصية للأدمن فقط');
+                    }
+                });
+
+                // تسجيل الدخول
+                document.getElementById('loginBtn').addEventListener('click', function() {
+                    const user = document.getElementById('loginUser').value.trim();
+                    const pass = document.getElementById('loginPass').value.trim();
+                    if (!user || !pass) {
+                        showToast('⚠️ الرجاء ملء الحقول');
+                        return;
+                    }
+                    login(user, pass);
+                });
+
+                // تسجيل الخروج
+                document.getElementById('logoutBtn').addEventListener('click', function() {
+                    logout();
+                });
+
+                // ضغط Enter في حقول الدخول
+                document.getElementById('loginPass').addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+                });
+                document.getElementById('loginUser').addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+                });
+
+                // تحميل أولي: محاكاة دخول mostafa تلقائياً (حسب الطلب)
+                // "بمجرد دخول الأدمن إلى الحساب يتم تفعيل كامل صلاحيات الأدمن له تلقائيًا"
+                // نقوم بتسجيل الدخول تلقائياً بحساب mostafa عند تحميل الصفحة (لإظهار واجهة الأدمن)
+                // لكن نعطي المستخدم حرية الخروج
+                setTimeout(() => {
+                    const autoLogin = login('mostafa', 'Secure@2026');
+                    if (autoLogin) {
+                        showToast('🔑 تم تسجيل الدخول كـ Mostafa (أدمن)', 2000);
+                    }
+                }, 400);
+
+                renderUI();
+            }
+
+            // بدء التشغيل
+            init();
+        })();
+    </script>
+</body>
+  </html>
